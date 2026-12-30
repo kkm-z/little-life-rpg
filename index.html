@@ -22,8 +22,8 @@ input[type=text],input[type=number],input[type=time],select{background:#15152e;c
 .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{background:#17172f;border:1px solid #725b78;padding:10px}.metric b{display:block;color:var(--gold);font-size:23px;margin-top:4px}
 .ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.ach{background:#17172f;border:2px solid #70566e;text-align:center;padding:10px 2px;font-size:22px}.ach small{display:block;font-size:9px;color:var(--muted);margin-top:4px}
 .notice{padding:10px;border:2px solid var(--gold);background:#403057;margin:10px 0;text-align:center;color:#ffe4a8}.footer{text-align:center;color:#766c91;font-size:10px;padding:16px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#17152fef;border-top:2px solid #8c6a70;padding:7px 5px calc(7px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;gap:4px;z-index:5}.nav button{font-size:11px;padding:8px 4px;flex:1;min-width:0;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.panel,.metric,.event{min-width:0;overflow-wrap:anywhere}.small{overflow-wrap:anywhere}.row>*{min-width:0}
-@media(max-width:600px){.hero{grid-template-columns:1fr}.hero .profile{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center}.avatar{margin:0;font-size:34px}.cols{grid-template-columns:1fr}.panel{padding:11px}.nav button{padding:8px 2px;font-size:9px}}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#17152ff2;border-top:2px solid #8c6a70;padding:5px 5px calc(5px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;gap:5px;z-index:5;backdrop-filter:blur(8px)}.nav button{font-size:10px;padding:4px 3px 5px;flex:1;min-width:0;max-width:150px;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-color:#765568;background:linear-gradient(#30294f,#211c3e)}.nav button img{width:34px;height:34px;object-fit:contain;image-rendering:pixelated;display:block}.nav button span{line-height:1.1}.nav button.active{background:linear-gradient(#594267,#33284e);border-color:#ffdc9b;box-shadow:0 0 9px #e8b86a55,0 3px 0 #100f22}.panel,.metric,.event{min-width:0;overflow-wrap:anywhere}.small{overflow-wrap:anywhere}.row>*{min-width:0}
+@media(max-width:600px){.nav button{min-height:58px;font-size:9px}.nav button img{width:30px;height:30px}.hero{grid-template-columns:1fr}.hero .profile{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center}.avatar{margin:0;font-size:34px}.cols{grid-template-columns:1fr}.panel{padding:11px}.nav button{padding:8px 2px;font-size:9px}}
 </style>
 </head>
 <body>
@@ -69,9 +69,13 @@ input[type=text],input[type=number],input[type=time],select{background:#15152e;c
 </section>
 <div class="footer">LITTLE LIFE RPG · PROTOTYPE 0.1 · SAVE YOUR OWN ADVENTURE</div>
 </main>
-<div class="nav">
-<button data-tab="home" class="active" onclick="show('home')">⌂ Home</button><button data-tab="quests" onclick="show('quests')">▤ Quests</button><button data-tab="bag" onclick="show('bag')">♧ Bag</button><button data-tab="records" onclick="show('records')">▥ Records</button><button data-tab="settings" onclick="show('settings')">⚙ Settings</button>
-</div>
+<nav class="nav" aria-label="Main navigation">
+<button data-tab="home" class="active" onclick="show('home')" aria-label="Home"><img src="assets/nav/home.png" alt=""><span>Home</span></button>
+<button data-tab="quests" onclick="show('quests')" aria-label="Quests"><img src="assets/nav/quest.png" alt=""><span>Quests</span></button>
+<button data-tab="bag" onclick="show('bag')" aria-label="Inventory"><img src="assets/nav/inventory.png" alt=""><span>Inventory</span></button>
+<button data-tab="records" onclick="show('records')" aria-label="Records"><img src="assets/nav/records.png" alt=""><span>Records</span></button>
+<button data-tab="settings" onclick="show('settings')" aria-label="Settings"><img src="assets/nav/settings.png" alt=""><span>Settings</span></button>
+</nav>
 <script>
 const KEY='little-life-rpg-v01';
 const seed={refresh:'04:00',xp:0,dailies:[{id:1,title:'Drink water',xp:5},{id:2,title:'Practice guqin · 20 min',xp:10},{id:3,title:'Take a walk',xp:10}],special:[{id:4,title:'Prepare for a friend visit',xp:20,due:'',done:false}],completions:[],items:[],obsidianUrl:''};
