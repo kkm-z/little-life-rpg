@@ -9,3 +9,6 @@ Changes in this preview:
 - Added a compact fixed bottom navigation layout suitable for mobile.
 
 Icon files are in `assets/nav/`. This is a provisional integration preview, not the full planned Home redesign.
+
+
+Navigation refinement: removed individual button frames and gradients. Icons now sit directly on the shared bottom navigation surface, labels remain below, and the selected page uses a soft gold glow plus a small underline. Service-worker cache version updated to v04.

@@ -1,4 +1,4 @@
-const CACHE='little-life-rpg-v03-nav';
+const CACHE='little-life-rpg-v04-nav-clean';
 const ASSETS=[
   './',
   './index.html',
